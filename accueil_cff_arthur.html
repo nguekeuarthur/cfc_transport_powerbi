@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dépenses Transport CFF — Arthur</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0f1e3d;
+    --navy-mid: #1a2f5a;
+    --blue: #185FA5;
+    --blue-light: #2d7dd2;
+    --red: #E30613;
+    --white: #ffffff;
+    --off-white: #f5f6f8;
+    --gray: #8a9ab5;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .page-shell {
+    position: relative;
+    width: 1315px;
+    min-width: 1315px;
+    height: 734px;
+    overflow: hidden;
+    background: var(--navy);
+  }
+
+  /* BACKGROUND */
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .bg-glow {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(24,95,165,0.18) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .bg-glow-2 {
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(227,6,19,0.08) 0%, transparent 70%);
+    bottom: 0;
+    left: -50px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAVBAR */
+  nav {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 50px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-badge {
+    background: var(--red);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .logo-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 0.3px;
+  }
+
+  .logo-sub {
+    font-size: 11px;
+    color: var(--gray);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  .nav-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--gray);
+  }
+
+  .nav-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 10;
+    padding: 56px 50px 36px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+    min-height: 646px;
+  }
+
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-video-wrap {
+    position: absolute;
+    inset: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .hero-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    filter: saturate(0.9) contrast(1.02);
+    opacity: 0.95;
+  }
+
+  .hero-grid-symbol {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.12) 1px, transparent 1px);
+    background-size: 72px 72px;
+    opacity: 0.34;
+    mix-blend-mode: screen;
+    mask-image: linear-gradient(90deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.35) 28%, rgba(0,0,0,0.9) 58%, rgba(0,0,0,1) 100%);
+    animation: gridDrift 22s linear infinite;
+  }
+
+  .hero-overlay-left {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(255,255,255,0.98) 0%,
+        rgba(255,255,255,0.92) 20%,
+        rgba(245,246,248,0.72) 38%,
+        rgba(245,246,248,0.35) 56%,
+        rgba(245,246,248,0.12) 72%,
+        rgba(245,246,248,0.02) 86%,
+        rgba(245,246,248,0) 100%
+      );
+  }
+
+  .hero-dark-fade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(15,30,61,0.28) 0%,
+        rgba(15,30,61,0.08) 35%,
+        rgba(15,30,61,0.34) 100%
+      );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(24,95,165,0.15);
+    border: 1px solid rgba(24,95,165,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: #2d5f8f;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-tag span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #2d5f8f;
+  }
+
+  .hero-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 66px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.9px;
+    margin-bottom: 18px;
+    color: #0f1e3d;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+
+  .hero-title .accent {
+    color: var(--blue-light);
+    position: relative;
+  }
+
+  .hero-title .accent::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--red);
+    border-radius: 2px;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: rgba(15,30,61,0.78);
+    font-weight: 300;
+    line-height: 1.55;
+    max-width: 470px;
+    margin-bottom: 34px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+
+  /* STATS ROW */
+  .stats-row {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 80px;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-val {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  .stat-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.1);
+    align-self: stretch;
+  }
+
+  /* DASHBOARD CARDS */
+  .section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(15,30,61,0.55);
+    margin-bottom: 14px;
+    animation: fadeUp 0.6s ease 0.35s both;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    animation: fadeUp 0.6s ease 0.4s both;
+    max-width: 880px;
+  }
+
+  .dash-card {
+    position: relative;
+    background: rgba(255,255,255,0.72);
+    border: 1px solid rgba(15,30,61,0.12);
+    border-radius: 16px;
+    padding: 18px 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    text-decoration: none;
+    color: #0f1e3d;
+    display: block;
+    backdrop-filter: blur(2px);
+  }
+
+  .dash-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .dash-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(15,30,61,0.22);
+    background: rgba(255,255,255,0.88);
+  }
+
+  .dash-card:hover::before { opacity: 1; }
+
+  .dash-card:hover .card-arrow { transform: translate(3px, -3px); opacity: 1; }
+
+  .card-num {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(15,30,61,0.5);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    font-size: 20px;
+  }
+
+  .card-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .card-1 .card-icon { background: rgba(24,95,165,0.2); color: #185FA5; }
+  .card-2 .card-icon { background: rgba(29,158,117,0.2); color: #1D9E75; }
+  .card-3 .card-icon { background: rgba(186,117,23,0.2); color: #BA7517; }
+  .card-4 .card-icon { background: rgba(127,119,221,0.2); color: #6B63D9; }
+
+  .card-1:hover { border-color: rgba(24,95,165,0.4); }
+  .card-2:hover { border-color: rgba(29,158,117,0.4); }
+  .card-3:hover { border-color: rgba(186,117,23,0.4); }
+  .card-4:hover { border-color: rgba(127,119,221,0.4); }
+
+  .card-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+
+  .card-desc {
+    font-size: 11px;
+    color: rgba(15,30,61,0.65);
+    line-height: 1.45;
+    font-weight: 300;
+  }
+
+  .card-arrow {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 14px;
+    opacity: 0.3;
+    transition: all 0.3s ease;
+    color: #0f1e3d;
+  }
+
+  .card-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    border-radius: 0 0 0 16px;
+    transition: width 0.4s ease;
+  }
+
+  .dash-card:hover .card-bar { width: 100%; }
+  .card-1 .card-bar { background: #185FA5; }
+  .card-2 .card-bar { background: #1D9E75; }
+  .card-3 .card-bar { background: #BA7517; }
+  .card-4 .card-bar { background: #7F77DD; }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 10;
+    margin-top: 0;
+    padding: 14px 50px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--gray);
+  }
+
+  .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes gridDrift {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 72px 72px, 72px 72px; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    body { display: block; }
+    .page-shell {
+      width: 100%;
+      min-width: 0;
+      height: auto;
+      min-height: 100vh;
+    }
+    nav { padding: 20px 24px; }
+    .hero {
+      padding: 50px 24px 40px;
+      min-height: calc(100vh - 72px);
+      border-radius: 0;
+    }
+    .hero-video-wrap {
+      width: 100%;
+      right: 0;
+      opacity: 0.42;
+    }
+    .hero-overlay-left {
+      background:
+        linear-gradient(
+          180deg,
+          rgba(255,255,255,0.96) 0%,
+          rgba(255,255,255,0.88) 40%,
+          rgba(245,246,248,0.72) 70%,
+          rgba(245,246,248,0.5) 100%
+        );
+    }
+    .hero-grid-symbol {
+      opacity: 0.2;
+      background-size: 56px 56px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.8) 100%);
+    }
+    .hero-content { max-width: 100%; }
+    .cards-grid { grid-template-columns: 1fr 1fr; }
+    footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  @media (max-width: 560px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .stats-row { gap: 20px; flex-wrap: wrap; }
+    .stat-divider { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-shell">
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div class="bg-glow-2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-badge">SBB CFF FFS</div>
+    <div>
+      <div class="logo-text">Dépenses Transport</div>
+      <div class="logo-sub">Arthur Nguekeu · Rapport personnel</div>
+    </div>
+  </div>
+  <div class="nav-meta">
+    <div class="nav-dot"></div>
+    Données à jour — Avr. 2026
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-media" aria-hidden="true">
+    <div class="hero-video-wrap">
+      <video class="hero-video" autoplay muted loop playsinline>
+        <source src="https://jfdeeqyisfawfmujsmtm.supabase.co/storage/v1/object/public/cd/vid.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-grid-symbol"></div>
+    <div class="hero-overlay-left"></div>
+    <div class="hero-dark-fade"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-tag"><span></span> Rapport de mobilité · 2024 – 2026</div>
+
+    <h1 class="hero-title">
+      Mes voyages<br>
+      en <span class="accent">train</span>,<br>
+      analysés.
+    </h1>
+
+    <p class="hero-desc">
+      2 ans de données de transport sur le réseau CFF — billets, trajets, dépenses et habitudes de voyage réunis en un seul tableau de bord.
+    </p>
+
+      <!-- CARDS -->
+    <p class="section-label">Accéder aux dashboards</p>
+    <div class="cards-grid">
+
+    <a class="dash-card card-1" href="#">
+      <div class="card-num">01</div>
+      <div class="card-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 20h16"></path>
+          <rect x="6" y="11" width="3" height="7" rx="0.5"></rect>
+          <rect x="11" y="8" width="3" height="10" rx="0.5"></rect>
+          <rect x="16" y="5" width="3" height="13" rx="0.5"></rect>
+        </svg>
+      </div>
+      <div class="card-title">Vue d'ensemble</div>
+      <div class="card-desc">KPIs globaux, dépense cumulative et répartition des billets.</div>
+      <div class="card-arrow">↗</div>
+      <div class="card-bar"></div>
+    </a>
+
+    <a class="dash-card card-2" href="#">
+      <div class="card-num">02</div>
+      <div class="card-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 20h16"></path>
+          <path d="M6 15l4-4 3 3 5-6"></path>
+          <path d="M16 8h2v2"></path>
+        </svg>
+      </div>
+      <div class="card-title">Évolution</div>
+      <div class="card-desc">Tendances mensuelles, comparaison annuelle et activité par jour.</div>
+      <div class="card-arrow">↗</div>
+      <div class="card-bar"></div>
+    </a>
+
+    <a class="dash-card card-3" href="#">
+      <div class="card-num">03</div>
+      <div class="card-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 9.5a2 2 0 0 0 0 5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3.5a2 2 0 0 0 0-5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3.5z"></path>
+          <path d="M10 8v8"></path>
+          <path d="M14 9.5h3"></path>
+          <path d="M14 14.5h3"></path>
+        </svg>
+      </div>
+      <div class="card-title">Tarifs</div>
+      <div class="card-desc">Répartition des catégories, prix moyens et distribution des coûts.</div>
+      <div class="card-arrow">↗</div>
+      <div class="card-bar"></div>
+    </a>
+
+    <a class="dash-card card-4" href="#">
+      <div class="card-num">04</div>
+      <div class="card-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21s-5-4.3-5-9a5 5 0 1 1 10 0c0 4.7-5 9-5 9z"></path>
+          <circle cx="12" cy="12" r="1.8"></circle>
+        </svg>
+      </div>
+      <div class="card-title">Destinations</div>
+      <div class="card-desc">Top trajets, gares de départ et destinations les plus fréquentes.</div>
+      <div class="card-arrow">↗</div>
+      <div class="card-bar"></div>
+    </a>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Arthur Nguekeu · Données personnelles CFF</span>
+  <div class="footer-right">
+    
+  </div>
+</footer>
+
+</div>
+
+</body>
+</html>
