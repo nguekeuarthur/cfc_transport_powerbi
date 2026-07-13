@@ -6,9 +6,7 @@
 
 ## Démo
 
-[![Voir la démo](Images/Image1d.png)](Images/Demo.mp4)
-
-> Cliquez sur l'image pour voir la démo, ou [téléchargez la vidéo directement](Images/Demo.mp4).
+![Démo](Images/demonstration.gif)
 
 ---
 
@@ -24,7 +22,7 @@ Ce projet regroupe l'ensemble de mes données de transport personnel sur le rés
 
 ## Pages du rapport
 
-### 01 · Vue d'ensemble
+### 01 · Vue d'ensemble-Mockup
 
 ![Vue d'ensemble](Vue%20d'ensemble.png)
 
@@ -36,7 +34,7 @@ KPIs globaux du tableau de bord :
 
 ---
 
-### 02 · Évolution dans le temps
+### 02 · Évolution dans le temps-Mockup
 
 ![Évolution dans le temps](Images/%C3%89volution%20dans%20le%20temps.png)
 
@@ -48,7 +46,7 @@ Analyse temporelle des voyages :
 
 ---
 
-### 03 · Analyse des tarifs
+### 03 · Analyse des tarifs-Mockup
 
 ![Analyse des tarifs](Images/Analyse%20des%20tarifs.png)
 
@@ -60,7 +58,7 @@ Répartition des coûts et types de billets :
 
 ---
 
-### 04 · Destinations & Trajets
+### 04 · Destinations & Trajets-Mockup
 
 ![Destinations et trajets](Images/Destinations%20%26%20trajets.png)
 
